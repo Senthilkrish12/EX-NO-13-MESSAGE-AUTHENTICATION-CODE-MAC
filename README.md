@@ -1,5 +1,6 @@
 # EX-NO-13-MESSAGE-AUTHENTICATION-CODE-MAC
-
+# NAME: Senthil Raj G
+# REG NO: 212224100054
 ## AIM:
 To implement MESSAGE AUTHENTICATION CODE(MAC)
 
@@ -25,11 +26,54 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 5. Security: The security of the MAC relies on the secret key \( K \) and the strength of the hash function \( H \), ensuring that an attacker cannot forge a valid MAC without knowledge of the key.
 
 ## Program:
+```
+#include <stdio.h>
+#include <string.h>
+#define KEY "secretkey" 
+unsigned int calculate_mac(const char *message, const char *key)
+{
+    unsigned int mac = 0;
+    int i;
 
+    for (i = 0; i < strlen(message); i++)
+    { 
+        mac ^= message[i];
+    }
 
+    for (i = 0; i < strlen(key); i++)
+    { 
+        mac ^= key[i];
+    }
 
+    return mac;
+}
+int main()
+{
+    char message[256];
+    unsigned int mac_sent, mac_received;
+    printf("Enter the message: ");
+    fgets(message, sizeof(message), stdin);
+    message[strcspn(message, "\n")] = '\0'; 
+    mac_sent = calculate_mac(message, KEY);
+    printf("Generated MAC (sent): %u\n", mac_sent);
+    mac_received = calculate_mac(message, KEY);
+    printf("Calculated MAC (received): %u\n", mac_received);
+    if (mac_sent == mac_received) 
+    {
+        printf("Message is authentic.\n");
+    }
+    else
+    {
+        printf("Message integrity check failed.\n");
+    }
+
+    return 0;
+}
+
+```
 ## Output:
 
+<img width="1547" height="865" alt="image" src="https://github.com/user-attachments/assets/3986b2c0-00ad-4699-92ec-430c7e99e4e1" />
 
 ## Result:
 The program is executed successfully.
